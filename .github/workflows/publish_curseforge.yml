@@ -324,7 +324,7 @@ jobs:
           #fi
 
       - name: Upload response.json artifact
-        if: always() && env.PUBLISH == 'true'
+        if: always() && env.PUBLISH == 'true' && vars.DEBUG == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: curseforge-versions
