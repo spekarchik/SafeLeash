@@ -322,6 +322,13 @@ jobs:
           #else
           #  echo "Version ${FULL_VERSION} for ${GAME_VERSION} with loader $MOD_LOADER does not exist → publish"
           #fi
+
+      - name: Upload response.json artifact
+              if: always() && env.PUBLISH == 'true'
+              uses: actions/upload-artifact@v4
+              with:
+                name: curseforge-versions
+                path: response.json
           
       - name: Read changelog section
         if: env.PUBLISH == 'true'
