@@ -324,11 +324,11 @@ jobs:
           #fi
 
       - name: Upload response.json artifact
-              if: always() && env.PUBLISH == 'true'
-              uses: actions/upload-artifact@v4
-              with:
-                name: curseforge-versions
-                path: response.json
+        if: always() && env.PUBLISH == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: curseforge-versions
+          path: response.json
           
       - name: Read changelog section
         if: env.PUBLISH == 'true'
